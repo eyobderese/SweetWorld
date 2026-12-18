@@ -1,0 +1,339 @@
+/*
+ * Shared look of the Sweet World site: colours, fonts, buttons, cards.
+ *
+ * Every section uses these tokens and classes, so a change here changes the
+ * whole site. Only Eyob edits this file; ask him if you need something added.
+ * Styles that belong to one section live in that section's own .module.css.
+ */
+
+/* ---------- Tokens ---------- */
+
+:root {
+  /* Colours */
+  --bg: #fbf8f3;
+  --surface: #ffffff;
+  --sand: #f3ede4;
+  --placeholder: #f6efe6;
+  --ink: #24160f;
+  --ink-soft: #5c4a3e;
+  --ink-muted: #6b5648;
+  --brand: #8a4016;
+  --brand-dark: #5e2a0c;
+  --gold: #e9b44c;
+  --gold-deep: #b9862a;
+  --gold-soft: #f0c36a;
+  --cream: #f3d9a4;
+  --line: #eadfd2;
+  --line-mid: #d9ccbe;
+  --line-strong: #c9b8a6;
+  --line-dashed: #b9a791;
+  --on-dark: #e4d6c7;
+  --on-dark-muted: #cdbba9;
+  --dark-line: #4a372c;
+  --success: #1f5132;
+  --success-bg: #eef6f0;
+  --success-dot: #2e7d4f;
+
+  /* Fonts (loaded in src/app/layout.tsx) */
+  --font-display: var(--font-outfit), sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  /* Shape and spacing */
+  --radius-card: 20px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+  --page-width: 1280px;
+  --page-gutter: clamp(20px, 5vw, 48px);
+  --section-space: clamp(56px, 8vw, 96px);
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--brand);
+}
+
+a:hover {
+  color: var(--brand-dark);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+.section {
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+/* Heading block at the top of a section: title on the left, extra on the right */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+
+.section-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 640px;
+}
+
+/* ---------- Type ---------- */
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.lead {
+  margin: 0;
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+/* Bold text link, optionally with an arrow icon after the label */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-sm {
+  min-height: 46px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+
+.btn-dark,
+.btn-dark:hover {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.btn-brand,
+.btn-brand:hover {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.btn-outline,
+.btn-outline:hover {
+  background: var(--surface);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* Round 44px icon button */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+}
+
+.icon-btn-outline {
+  border: 1px solid var(--line-mid);
+  background: var(--surface);
+}
+
+/* Filter chip: set aria-pressed="true" on the selected one */
+.chip {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+/* ---------- Cards ---------- */
+
+/* Item card used by the menu preview and the shop */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--line);
+}
+
+/* Card photos are crops of a larger picture; width/left/top are set per item */
+.card-media img {
+  position: absolute;
+  max-width: none;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 8px;
+  padding: 20px;
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 21px;
+}
+
+.card-text {
+  flex-grow: 1;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.price {
+  font-weight: 600;
+}
+
+/* Small label on top of a card photo */
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-dark {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.badge-gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.badge-light {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* Dashed box that stands in for a photo or map we don't have yet */
+.placeholder-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  border: 1px dashed var(--line-strong);
+  background: var(--placeholder);
+  color: var(--ink-soft);
+  font-size: 14px;
+  text-align: center;
+}

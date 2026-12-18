@@ -1,0 +1,25 @@
+.strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 56px;
+  justify-content: space-between;
+  padding-top: 22px;
+  padding-bottom: 22px;
+  font-size: 15px;
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fact svg {
+  flex-shrink: 0;
+}

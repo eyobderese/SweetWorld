@@ -1,0 +1,189 @@
+.locations {
+  background: var(--sand);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px;
+}
+
+.grid h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* Branch card */
+
+.branch {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.branchPhoto {
+  position: relative;
+  height: 260px;
+  background: var(--line);
+}
+
+.branchPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.openBadge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.openDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success-dot);
+}
+
+.branchBody {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+}
+
+.branchTitle {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.branchTitle h3 {
+  font-size: 26px;
+}
+
+.branchTitle span {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.details div {
+  display: flex;
+  gap: 12px;
+}
+
+.details svg {
+  flex-shrink: 0;
+}
+
+.branchActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.branchMenu {
+  padding: 13px 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Opening hours */
+
+.hours {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.hours h3 {
+  font-size: 20px;
+}
+
+.hours table {
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.hours th,
+.hours td {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+.hours th {
+  font-weight: 500;
+  text-align: left;
+}
+
+.hours td {
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.map {
+  flex-grow: 1;
+  min-height: 180px;
+  border-radius: 16px;
+}
+
+/* Next branch placeholder */
+
+.nextBranch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  min-height: 240px;
+  padding: 28px;
+  border: 1px dashed var(--line-dashed);
+  border-radius: var(--radius-panel);
+}
+
+.nextBranch h3 {
+  font-size: 22px;
+}
+
+.nextBranch p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}

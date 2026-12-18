@@ -1,0 +1,24 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 14px;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.link,
+.link:hover {
+  color: #ffffff;
+  font-weight: 600;
+}
