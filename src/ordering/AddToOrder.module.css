@@ -1,0 +1,33 @@
+.add {
+  min-height: 44px;
+  padding: 0 18px;
+  white-space: nowrap;
+}
+
+/* − 2 + */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.stepper button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.stepper span {
+  min-width: 24px;
+  font-weight: 600;
+  text-align: center;
+}

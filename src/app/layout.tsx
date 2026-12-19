@@ -15,7 +15,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${outfit.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      // Tells Next.js the page scrolls smoothly (set in shared.css)
+      data-scroll-behavior="smooth"
+      className={`${outfit.variable} ${inter.variable}`}>
       <body>{children}</body>
     </html>
   );

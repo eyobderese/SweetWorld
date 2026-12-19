@@ -22,6 +22,8 @@ Before you push, run `npm run lint` and `npm run build`. Both must pass.
 | Path | What it is |
 | --- | --- |
 | `src/app/page.tsx` | The homepage. It only lists the sections in order. |
+| `src/app/menu/` | The full menu page, at `/menu`. |
+| `src/ordering/` | Everything for ordering: the item list, the item card, the cart and the "Order on Telegram" message. |
 | `src/sections/<Name>/` | One folder per homepage section: `<Name>.tsx` and its own `<Name>.module.css`. |
 | `src/styles/shared.css` | The shared look: colours, fonts, buttons, cards. |
 | `src/content/site.ts` | The café's real information: motto, hours, phone, Telegram, address, hero photos. |

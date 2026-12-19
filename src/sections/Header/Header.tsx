@@ -1,17 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { LogoMark } from "@/components/icons";
 import styles from "./Header.module.css";
 
-// Each link scrolls to its section on the homepage.
-// "Menu" changes to the full menu page once that page exists (task 4).
+// "Menu" opens the full menu page. The others scroll to their section on the
+// homepage; the "/" in front makes them work from the menu page too.
 const LINKS = [
-  { href: "#menu", label: "Menu" },
-  { href: "#shop", label: "Shop" },
-  { href: "#story", label: "Our story" },
-  { href: "#locations", label: "Locations" },
-  { href: "#contact", label: "Contact" },
+  { href: "/menu", label: "Menu" },
+  { href: "/#shop", label: "Shop" },
+  { href: "/#story", label: "Our story" },
+  { href: "/#locations", label: "Locations" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -21,25 +22,25 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.bar}`}>
-        <a href="#top" aria-label="Sweet World home" className={styles.logo}>
+        <Link href="/" aria-label="Sweet World home" className={styles.logo}>
           <LogoMark />
           <span className={styles.wordmark}>
             SWEET <span>WORLD</span>
           </span>
-        </a>
+        </Link>
 
         {/* Laptop navigation */}
         <nav aria-label="Main" className={styles.nav}>
           {LINKS.map((link) => (
-            <a key={link.href} href={link.href}>
+            <Link key={link.href} href={link.href}>
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <a href="#locations" className={`btn btn-sm btn-brand ${styles.visit}`}>
+        <Link href="/#locations" className={`btn btn-sm btn-brand ${styles.visit}`}>
           Visit us
-        </a>
+        </Link>
 
         {/* Phone: menu button */}
         <button
@@ -62,22 +63,22 @@ export default function Header() {
       {menuOpen && (
         <nav aria-label="Main" className={styles.panel}>
           {LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className={styles.panelLink}
               onClick={closeMenu}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#locations"
+          <Link
+            href="/#locations"
             className={`btn btn-brand ${styles.panelVisit}`}
             onClick={closeMenu}
           >
             Visit us
-          </a>
+          </Link>
         </nav>
       )}
     </header>

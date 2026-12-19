@@ -1,15 +1,16 @@
+import Link from "next/link";
 import SocialLinks from "@/components/SocialLinks";
 import { branches, site, telegramLink } from "@/content/site";
 import styles from "./Footer.module.css";
 
-// Every link here goes to a section that exists on the page.
+// Every link here goes to a page or a homepage section that exists.
 const LINKS = [
-  { href: "#menu", label: "Menu" },
-  { href: "#shop", label: "Shop" },
-  { href: "#story", label: "Our story" },
-  { href: "#experience", label: "Gallery" },
-  { href: "#locations", label: "Locations and hours" },
-  { href: "#contact", label: "Contact" },
+  { href: "/menu", label: "Menu" },
+  { href: "/#shop", label: "Shop" },
+  { href: "/#story", label: "Our story" },
+  { href: "/#experience", label: "Gallery" },
+  { href: "/#locations", label: "Locations and hours" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Footer() {
@@ -31,9 +32,9 @@ export default function Footer() {
           <nav aria-label="Footer" className={styles.column}>
             <h3>Explore</h3>
             {LINKS.map((link) => (
-              <a key={link.href} href={link.href}>
+              <Link key={link.href} href={link.href}>
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 

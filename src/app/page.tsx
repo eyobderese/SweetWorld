@@ -13,8 +13,12 @@ import Locations from "@/sections/Locations/Locations";
 import Shop from "@/sections/Shop/Shop";
 import Contact from "@/sections/Contact/Contact";
 import Footer from "@/sections/Footer/Footer";
+import Cart from "@/ordering/Cart";
+import { getItems } from "@/ordering/items";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const items = await getItems();
+
   return (
     <>
       <AnnouncementBar />
@@ -30,6 +34,7 @@ export default function HomePage() {
         <Contact />
       </main>
       <Footer />
+      <Cart items={items} />
     </>
   );
 }

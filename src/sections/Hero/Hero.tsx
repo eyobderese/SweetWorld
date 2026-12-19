@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { heroPhotos, site } from "@/content/site";
 import styles from "./Hero.module.css";
@@ -52,9 +53,9 @@ export default function Hero() {
         <h1 className={styles.title}>{site.name}</h1>
         <p className={styles.motto}>{site.motto}</p>
         <div className={styles.buttons}>
-          <a href="#menu" className="btn btn-brand">
+          <Link href="/menu" className="btn btn-brand">
             View menu
-          </a>
+          </Link>
           <a href="#shop" className="btn btn-outline">
             Shop chocolate &amp; coffee
           </a>

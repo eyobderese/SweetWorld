@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Fragment } from "react";
 import { PinIcon } from "@/components/icons";
 import {
@@ -65,9 +66,9 @@ export default function Locations() {
                           Call
                         </a>
                       )}
-                      <a href="#menu" className={styles.branchMenu}>
+                      <Link href="/menu" className={styles.branchMenu}>
                         See the menu
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </article>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/content/site";
 import styles from "./AnnouncementBar.module.css";
 
@@ -6,9 +7,9 @@ export default function AnnouncementBar() {
     <div className={styles.bar}>
       <span>Open today · {site.hoursToday}</span>
       <span aria-hidden="true" className={styles.dot} />
-      <a href="#locations" className={styles.link}>
+      <Link href="/#locations" className={styles.link}>
         Find us
-      </a>
+      </Link>
     </div>
   );
 }

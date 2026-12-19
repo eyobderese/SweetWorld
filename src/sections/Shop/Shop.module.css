@@ -1,22 +1,8 @@
-.head {
-  margin-bottom: 28px;
-}
-
-.cartPill {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 6px 6px 6px 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  font-size: 15px;
-}
-
 .categories {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: -12px;
   margin-bottom: 32px;
 }
 
@@ -24,71 +10,4 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 24px;
-}
-
-/* Product card: small changes on top of the shared .card */
-
-.media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--placeholder);
-  color: var(--ink-soft);
-  font-size: 14px;
-}
-
-.lowStock {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 5px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  color: #7a3b10;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.body {
-  gap: 6px;
-}
-
-.category {
-  color: var(--ink-muted);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.name {
-  font-size: 20px;
-}
-
-.meta {
-  font-size: 14px;
-}
-
-.grind {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 6px;
-  color: var(--ink-soft);
-  font-size: 13px;
-}
-
-.grind select {
-  height: 44px;
-  padding: 0 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 15px;
-}
-
-.add {
-  min-height: 44px;
-  padding: 0 18px;
 }
