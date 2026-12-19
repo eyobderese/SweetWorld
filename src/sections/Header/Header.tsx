@@ -4,6 +4,8 @@ import { useState } from "react";
 import { LogoMark } from "@/components/icons";
 import styles from "./Header.module.css";
 
+// Each link scrolls to its section on the homepage.
+// "Menu" changes to the full menu page once that page exists (task 4).
 const LINKS = [
   { href: "#menu", label: "Menu" },
   { href: "#shop", label: "Shop" },
@@ -35,23 +37,9 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className={styles.actions}>
-          <button aria-label="Search" className="icon-btn">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.5-3.5" />
-            </svg>
-          </button>
-          <button aria-label="Account" className="icon-btn">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21c0-4 3.600-7 8-7s8 3 8 7" />
-            </svg>
-          </button>
-          <a href="#locations" className={`btn btn-sm btn-brand ${styles.visit}`}>
-            Visit us
-          </a>
-        </div>
+        <a href="#locations" className={`btn btn-sm btn-brand ${styles.visit}`}>
+          Visit us
+        </a>
 
         {/* Phone: menu button */}
         <button
@@ -73,10 +61,6 @@ export default function Header() {
       {/* Phone: menu panel */}
       {menuOpen && (
         <nav aria-label="Main" className={styles.panel}>
-          <label className={styles.search}>
-            Search
-            <input type="search" placeholder="Chocolate, coffee, gifts" />
-          </label>
           {LINKS.map((link) => (
             <a
               key={link.href}
@@ -87,14 +71,13 @@ export default function Header() {
               {link.label}
             </a>
           ))}
-          <div className={styles.panelButtons}>
-            <a href="#locations" className="btn btn-brand" onClick={closeMenu}>
-              Visit us
-            </a>
-            <a href="#contact" className="btn btn-outline" onClick={closeMenu}>
-              Account
-            </a>
-          </div>
+          <a
+            href="#locations"
+            className={`btn btn-brand ${styles.panelVisit}`}
+            onClick={closeMenu}
+          >
+            Visit us
+          </a>
         </nav>
       )}
     </header>

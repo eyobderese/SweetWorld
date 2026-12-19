@@ -1,48 +1,102 @@
+/* Full-width photo that covers most of the screen, with the text on top */
 .hero {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-  gap: 56px;
-  align-items: center;
-  padding-top: clamp(40px, 6vw, 72px);
-  padding-bottom: 56px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(520px, 82vh, 860px);
+  overflow: hidden;
+  background: var(--ink);
+  color: #ffffff;
 }
 
-.text {
+/* The photos sit on top of each other; only the active one is visible */
+.photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.photo[data-active="true"] {
+  opacity: 1;
+}
+
+/* Darkens the photo behind the text so the text stays readable */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(36, 22, 15, 0.86) 0%, rgba(36, 22, 15, 0.45) 45%, rgba(36, 22, 15, 0.15) 100%),
+    linear-gradient(to right, rgba(36, 22, 15, 0.55) 0%, rgba(36, 22, 15, 0) 65%);
+}
+
+.content {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
+  gap: 18px;
+  width: 100%;
+  padding-top: 96px;
+  padding-bottom: clamp(32px, 5vw, 56px);
+}
+
+.tagline {
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.6rem, 5vw, 4.5rem);
-  line-height: 1.02;
+  font-weight: 800;
+  font-size: clamp(3.2rem, 9vw, 7rem);
+  line-height: 0.96;
   letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 
-.body {
-  max-width: 30em;
+.motto {
+  max-width: 24em;
   margin: 0;
-  color: var(--ink-soft);
-  font-size: 19px;
+  color: #ffffff;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 .buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 4px;
+  margin-top: 10px;
 }
 
 .controls {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 20px;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.pause {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(36, 22, 15, 0.35);
+  color: #ffffff;
 }
 
 .dots {
@@ -65,33 +119,32 @@
   width: 12px;
   height: 6px;
   border-radius: 3px;
-  background: var(--line-strong);
+  background: rgba(255, 255, 255, 0.55);
+  transition: width 0.3s ease;
 }
 
 .dot[aria-current="true"] span {
   width: 36px;
-  background: var(--brand);
+  background: var(--gold);
 }
 
-.frameWrap {
-  padding: 14px;
+@media (max-width: 640px) {
+  .hero {
+    min-height: clamp(480px, 78vh, 680px);
+  }
+
+  .buttons {
+    width: 100%;
+  }
+
+  .buttons a {
+    flex: 1 1 100%;
+  }
 }
 
-/* Arched photo frame with the white and gold rings */
-.frame {
-  aspect-ratio: 5 / 4;
-  overflow: hidden;
-  border-radius: 300px 300px 28px 28px;
-  background: var(--line);
-  box-shadow:
-    0 0 0 8px #ffffff,
-    0 0 0 11px var(--gold),
-    0 0 56px 8px rgba(233, 180, 76, 0.45);
-}
-
-.frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .dot span {
+    transition: none;
+  }
 }

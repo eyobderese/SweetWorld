@@ -56,10 +56,6 @@
   white-space: nowrap;
 }
 
-.more {
-  margin-top: 28px;
-}
-
 @media (max-width: 640px) {
   .photo,
   .wide,

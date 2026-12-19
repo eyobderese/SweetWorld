@@ -1,4 +1,3 @@
-import { ArrowRightIcon } from "@/components/icons";
 import styles from "./Gallery.module.css";
 
 type Photo = {
@@ -70,11 +69,6 @@ export default function Gallery() {
           </figure>
         ))}
       </div>
-
-      <a href="#experience" className={`text-link ${styles.more}`}>
-        Open the gallery
-        <ArrowRightIcon />
-      </a>
     </section>
   );
 }

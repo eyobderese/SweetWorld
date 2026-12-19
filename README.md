@@ -24,7 +24,8 @@ Before you push, run `npm run lint` and `npm run build`. Both must pass.
 | `src/app/page.tsx` | The homepage. It only lists the sections in order. |
 | `src/sections/<Name>/` | One folder per homepage section: `<Name>.tsx` and its own `<Name>.module.css`. |
 | `src/styles/shared.css` | The shared look: colours, fonts, buttons, cards. |
-| `src/components/icons.tsx` | The logo and icons that more than one section uses. |
+| `src/content/site.ts` | The café's real information: motto, hours, phone, Telegram, address, hero photos. |
+| `src/components/` | The logo, icons and social links that more than one section uses. |
 | `src/app/layout.tsx` | Page title and fonts. |
 | `public/img/` | Photos. Use them as `/img/<file>`. |
 
@@ -34,14 +35,14 @@ Homepage sections, top to bottom:
 | --- | --- | --- |
 | Announcement bar | `AnnouncementBar` | "Open today · [opening hours]" |
 | Navigation bar | `Header` | Menu, Shop, Our story, Locations, Contact |
-| Hero | `Hero` | "Chocolate made slowly. Coffee poured warm." |
+| Hero | `Hero` | "Sweet World", the motto, rotating photos |
 | Info strip | `InfoStrip` | Rating, branch, hours, delivery |
 | Menu preview | `MenuPreview` | "What people come back for" |
 | Our story | `Story` | "Two seeds, one counter" |
 | Gallery | `Gallery` | "Warm light, leather booths, a marble counter" |
 | Locations | `Locations` | "Find us in Addis Ababa" |
 | Shop | `Shop` | "Take the shelves home" |
-| Newsletter (becomes Contact Us) | `Newsletter` | "First to know, first to taste" |
+| Contact Us | `Contact` | "Say hello" |
 | Footer | `Footer` | Bottom of the page |
 
 Who owns which section is on the "Who owns what" tab of the task sheet.
@@ -49,8 +50,8 @@ Who owns which section is on the "Who owns what" tab of the task sheet.
 ## Rules
 
 1. Only edit your own section folders.
-2. `src/styles/shared.css`, `src/app/page.tsx`, `src/app/layout.tsx` and
-   `src/components/` are shared. Only Eyob changes them. Ask him if you need a
+2. `src/styles/shared.css`, `src/app/page.tsx`, `src/app/layout.tsx`,
+   `src/content/` and `src/components/` are shared. Only Eyob changes them. Ask him if you need a
    new colour, button style or icon.
 3. In your section's CSS, use the shared tokens (`var(--brand)`, `var(--ink)`, …)
    and classes (`btn`, `card`, `chip`, `eyebrow`, `section-title`, …) instead of

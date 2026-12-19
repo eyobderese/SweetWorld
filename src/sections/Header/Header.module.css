@@ -55,12 +55,6 @@
   color: var(--brand);
 }
 
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
 .visit {
   margin-left: 12px;
 }
@@ -83,27 +77,6 @@
   box-shadow: 0 24px 40px rgba(36, 22, 15, 0.18);
 }
 
-.search {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 8px;
-  color: var(--ink-soft);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.search input {
-  width: 100%;
-  height: 48px;
-  padding: 0 18px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 16px;
-}
-
 .panelLink,
 .panelLink:hover {
   padding: 14px 0;
@@ -119,20 +92,14 @@
   border-bottom: 0;
 }
 
-.panelButtons {
-  display: flex;
-  gap: 10px;
+.panelVisit {
   margin-top: 16px;
-}
-
-.panelButtons a {
-  flex: 1 1 0;
 }
 
 /* Phones and small tablets: swap the navigation for the menu button */
 @media (max-width: 960px) {
   .nav,
-  .actions {
+  .visit {
     display: none;
   }
 

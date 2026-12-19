@@ -1,48 +1,58 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { heroPhotos, site } from "@/content/site";
 import styles from "./Hero.module.css";
 
-const SLIDES = [
-  {
-    kicker: "Artisan chocolate and coffee · Addis Ababa",
-    title: "Chocolate made slowly. Coffee poured warm.",
-    body: "A bright corner at Flamingo for single-origin chocolate, Ethiopian espresso and an unhurried hour.",
-    img: "/img/counter.jpg",
-    alt: "Marble counter under hexagonal lights with arched, backlit shelves",
-    position: "45% 50%",
-  },
-  {
-    kicker: "New on the shelf",
-    title: "Single-origin bars, wrapped by hand.",
-    body: "Our artisan chocolate bars are in. Taste them at the counter or order a box for home.",
-    img: "/img/pastries.jpg",
-    alt: "Artisan chocolate bar beside coffee beans",
-    position: "40% 50%",
-  },
-  {
-    kicker: "Visit us",
-    title: "The lights are on at Flamingo.",
-    body: "Glass on two sides, booths inside, parking out front. Come by after work.",
-    img: "/img/counter.jpg",
-    alt: "Café storefront glowing at dusk",
-    position: "62% 50%",
-  },
-];
+// How long each photo stays before the next one fades in.
+const SLIDE_MS = 6000;
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
-  const slide = SLIDES[index];
-  const count = SLIDES.length;
+  // `stopped` is the visitor pressing pause; `resting` is the mouse or
+  // keyboard focus being on the hero, which holds the photo while they read.
+  const [stopped, setStopped] = useState(false);
+  const [resting, setResting] = useState(false);
+  const count = heroPhotos.length;
+
+  useEffect(() => {
+    if (stopped || resting || count < 2) return;
+    // Visitors who asked their device for less motion get a still photo.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = setInterval(() => setIndex((i) => (i + 1) % count), SLIDE_MS);
+    return () => clearInterval(timer);
+  }, [stopped, resting, count]);
 
   return (
-    <section id="top" className={`container ${styles.hero}`}>
-      <div className={styles.text}>
-        <span className="eyebrow">{slide.kicker}</span>
-        <h1 className={styles.title}>{slide.title}</h1>
-        <p className={styles.body}>{slide.body}</p>
+    <section
+      id="top"
+      className={styles.hero}
+      onMouseEnter={() => setResting(true)}
+      onMouseLeave={() => setResting(false)}
+      onFocus={() => setResting(true)}
+      onBlur={() => setResting(false)}
+    >
+      {heroPhotos.map((photo, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={photo.src}
+          src={photo.src}
+          alt={i === index ? photo.alt : ""}
+          aria-hidden={i !== index}
+          className={styles.photo}
+          data-active={i === index}
+          style={{ objectPosition: photo.position }}
+        />
+      ))}
+      <div aria-hidden="true" className={styles.shade} />
+
+      <div className={`container ${styles.content}`}>
+        <span className={styles.tagline}>{site.tagline}</span>
+        <h1 className={styles.title}>{site.name}</h1>
+        <p className={styles.motto}>{site.motto}</p>
         <div className={styles.buttons}>
-          <a href="#menu" className="btn btn-dark">
+          <a href="#menu" className="btn btn-brand">
             View menu
           </a>
           <a href="#shop" className="btn btn-outline">
@@ -50,50 +60,36 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className={styles.controls}>
-          <button
-            className="icon-btn icon-btn-outline"
-            aria-label="Previous slide"
-            onClick={() => setIndex((index + count - 1) % count)}
-          >
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M15 5l-7 7 7 7" />
-            </svg>
-          </button>
-          <div className={styles.dots}>
-            {SLIDES.map((s, i) => (
-              <button
-                key={s.title}
-                className={styles.dot}
-                aria-label={`Show slide ${i + 1}`}
-                aria-current={i === index}
-                onClick={() => setIndex(i)}
-              >
-                <span />
-              </button>
-            ))}
+        {count > 1 && (
+          <div className={styles.controls}>
+            <button
+              className={styles.pause}
+              aria-label={stopped ? "Play photo slideshow" : "Pause photo slideshow"}
+              onClick={() => setStopped(!stopped)}
+            >
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                {stopped ? (
+                  <path d="M8 5l12 7-12 7V5z" />
+                ) : (
+                  <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
+                )}
+              </svg>
+            </button>
+            <div className={styles.dots}>
+              {heroPhotos.map((photo, i) => (
+                <button
+                  key={photo.src}
+                  className={styles.dot}
+                  aria-label={`Show photo ${i + 1} of ${count}`}
+                  aria-current={i === index}
+                  onClick={() => setIndex(i)}
+                >
+                  <span />
+                </button>
+              ))}
+            </div>
           </div>
-          <button
-            className="icon-btn icon-btn-outline"
-            aria-label="Next slide"
-            onClick={() => setIndex((index + 1) % count)}
-          >
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div className={styles.frameWrap}>
-        <div className={styles.frame}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={slide.img}
-            alt={slide.alt}
-            style={{ objectPosition: slide.position }}
-          />
-        </div>
+        )}
       </div>
     </section>
   );

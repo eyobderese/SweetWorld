@@ -11,7 +11,7 @@ import Story from "@/sections/Story/Story";
 import Gallery from "@/sections/Gallery/Gallery";
 import Locations from "@/sections/Locations/Locations";
 import Shop from "@/sections/Shop/Shop";
-import Newsletter from "@/sections/Newsletter/Newsletter";
+import Contact from "@/sections/Contact/Contact";
 import Footer from "@/sections/Footer/Footer";
 
 export default function HomePage() {
@@ -27,7 +27,7 @@ export default function HomePage() {
         <Gallery />
         <Locations />
         <Shop />
-        <Newsletter />
+        <Contact />
       </main>
       <Footer />
     </>

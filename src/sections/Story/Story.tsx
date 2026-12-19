@@ -64,14 +64,6 @@ export default function Story() {
               </li>
             ))}
           </ul>
-          <div className={styles.links}>
-            <a href="#story" className="text-link">
-              Read the full story
-            </a>
-            <a href="#story" className="text-link">
-              Meet our producers
-            </a>
-          </div>
         </div>
       </div>
     </section>

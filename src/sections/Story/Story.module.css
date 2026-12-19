@@ -91,10 +91,3 @@
   color: var(--ink-soft);
   font-size: 15px;
 }
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  margin-top: 4px;
-}

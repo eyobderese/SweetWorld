@@ -63,6 +63,11 @@
   text-decoration: none;
 }
 
+.column p {
+  margin: 0;
+  padding: 6px 0;
+}
+
 .column a:hover {
   color: #ffffff;
 }
@@ -79,17 +84,14 @@
   font-size: 14px;
 }
 
-.legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
+/* The shared round icon buttons, recoloured for the dark footer */
+.socials {
+  margin-top: 4px;
 }
 
-.legal a {
-  padding: 6px 0;
-  color: var(--on-dark-muted);
-}
-
-.legal a:hover {
+.socials a,
+.socials a:hover {
+  border-color: var(--dark-line);
+  background: transparent;
   color: #ffffff;
 }
